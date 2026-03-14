@@ -1,0 +1,87 @@
+/* frontend/src/components/ResultCard.module.css */
+
+.card {
+  border-radius: var(--radius-lg);
+  border-width: 1px;
+  border-style: solid;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.high { background: var(--danger-dim);  border-color: var(--danger); }
+.low  { background: var(--accent-dim);  border-color: var(--accent); }
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.icon { font-size: 2.2rem; line-height: 1; }
+
+.label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.verdict {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.high .verdict { color: var(--danger); }
+.low  .verdict { color: var(--accent); }
+
+/* ── Probability bar ─────────────────────────────────────────────────────── */
+.barSection { display: flex; flex-direction: column; gap: 8px; }
+
+.barLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+.pct { font-family: var(--font-mono); font-weight: 700; color: var(--text); }
+
+.barTrack {
+  height: 10px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.barFill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.8s cubic-bezier(.22,.68,0,1.2);
+}
+.barHigh { background: var(--danger); }
+.barLow  { background: var(--accent); }
+
+.barRange {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+
+/* ── Disclaimer ──────────────────────────────────────────────────────────── */
+.disclaimer {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  line-height: 1.5;
+}
